@@ -1,0 +1,51 @@
+{
+  "name": "n8n-nodes-bouncezero",
+  "version": "1.1.0",
+  "description": "Official BounceZero email verification, batch hygiene, and MX gateway intelligence node for n8n workflows and n8n AI Agents",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "email-verification",
+    "email-validation",
+    "deliverability",
+    "bouncezero"
+  ],
+  "license": "MIT",
+  "homepage": "https://bouncezero.io/n8n-email-verification",
+  "author": {
+    "name": "BOUNCEZERO LTD",
+    "email": "support@bouncezero.io",
+    "url": "https://bouncezero.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BounceZero/n8n-nodes-bouncezero.git"
+  },
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "credentials/",
+    "nodes/",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.10"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "credentials/BounceZeroApi.credentials.js"
+    ],
+    "nodes": [
+      "nodes/BounceZero.node.js"
+    ]
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0",
+    "n8n-workflow": "*"
+  }
+}
