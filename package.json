@@ -5,9 +5,15 @@
   "keywords": [
     "n8n-community-node-package",
     "n8n",
+    "n8n-ai-agent",
     "email-verification",
     "email-validation",
     "deliverability",
+    "smtp",
+    "clay",
+    "smartlead",
+    "instantly",
+    "cold-email",
     "bouncezero"
   ],
   "license": "MIT",
