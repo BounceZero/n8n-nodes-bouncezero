@@ -165,7 +165,7 @@ const BounceZero = {
     const headers = {
       'X-API-Key':    apiKey,
       'Content-Type': 'application/json',
-      'User-Agent':   'BounceZero-n8n/1.1.0',
+      'User-Agent':   'BounceZero-n8n/1.1.1',
     };
 
     const returnData = [];
@@ -202,9 +202,9 @@ const BounceZero = {
           for (const r of resp.results) {
             const internalCls = (r.metadata && r.metadata.internal_classification) || r.classification;
             r.internal_classification = internalCls;
-            r.is_safe      = r.score >= 70 && internalCls !== 'invalid';
+            r.is_safe      = r.score >= 70 && internalCls !== 'invalid' && internalCls !== 'disposable';
             r.is_catch_all = internalCls === 'catch_all';
-            r.is_risky     = r.score < 50 || internalCls === 'invalid';
+            r.is_risky     = r.score < 50 || internalCls === 'invalid' || internalCls === 'disposable';
             returnData.push({ json: r });
           }
         } else {
@@ -308,9 +308,11 @@ const BounceZero = {
 
         if (splitResults) {
           for (const r of rows) {
+            const internalCls = (r.metadata && r.metadata.internal_classification) || r.classification;
             r.job_id  = jobId;
-            r.is_safe  = r.score >= 70;
-            r.is_risky = r.score < 50;
+            r.internal_classification = internalCls;
+            r.is_safe  = r.score >= 70 && internalCls !== 'invalid' && internalCls !== 'disposable';
+            r.is_risky = r.score < 50 || internalCls === 'invalid' || internalCls === 'disposable';
             returnData.push({ json: r });
           }
         } else {

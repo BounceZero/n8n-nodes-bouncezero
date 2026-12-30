@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-bouncezero",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Official BounceZero email verification, batch hygiene, and MX gateway intelligence node for n8n workflows and n8n AI Agents",
   "keywords": [
     "n8n-community-node-package",

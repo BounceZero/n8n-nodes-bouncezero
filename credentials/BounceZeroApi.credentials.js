@@ -37,8 +37,8 @@ const BounceZeroApi = {
   },
   test: {
     request: {
-      baseURL: 'https://app.bouncezero.io/api/v1',
-      url: '/health',
+      baseURL: '={{$credentials.baseUrl || "https://app.bouncezero.io/api/v1"}}',
+      url: '/account/balance',
     },
   },
 };
